@@ -8,4 +8,11 @@ this.tweenState('a', {endValue: 20});
 ```
 The expectation is that tweenState correctly deduce the `beginValue` of 10. It did: it read into the component's internal `_pendingState` if there is any, and used that as the `beginValue`. Though you really shouldn't have had that expectation. The correctly way would be `this.setState({a: 10}, () => this.tweenState('a', {endValue: 20}))`. Works in 0.12 and works in 0.13.
 
-
+Same category, but more relevant example:
+```js
+// assume initial state of {a: 0}
+this.tweenState('a', {endValue: 10});
+this.tweenState('a', {endValue: 20}); // why are you doing this though
+```
+Under 0.12: from 0 to 20.
+Under 0.13: from 10 to 20.
