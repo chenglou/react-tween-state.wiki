@@ -1,0 +1,11 @@
+React 0.13 brings [several changes](http://facebook.github.io/react/blog/#new-features), one of which affects tween-state in a subtle way.
+
+Previously, `setState` might or might not have been synchronous. Under 0.12:
+```js
+// assume initial state of {a: 0}
+this.setState({a: 10});
+this.tweenState('a', {endValue: 20});
+```
+The expectation is that tweenState correctly deduce the `beginValue` of 10. It did: it read into the component's internal `_pendingState` if there is any, and used that as the `beginValue`. Though you really shouldn't have had that expectation. The correctly way would be `this.setState({a: 10}, () => this.tweenState('a', {endValue: 20}))`. Works in 0.12 and works in 0.13.
+
+
