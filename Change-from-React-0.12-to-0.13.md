@@ -6,7 +6,7 @@ Previously, `setState` might or might not have been synchronous. Under 0.12:
 this.setState({a: 10});
 this.tweenState('a', {endValue: 20});
 ```
-The expectation is that tweenState correctly deduce the `beginValue` of 10. It did: it read into the component's internal `_pendingState` if there is any, and used that as the `beginValue`. Though you really shouldn't have had that expectation. The correctly way would be `this.setState({a: 10}, () => this.tweenState('a', {endValue: 20}))`. Works in 0.12 and works in 0.13.
+The expectation is that tweenState correctly deduce the `beginValue` of 10. It did: it read into the component's internal `_pendingState` if there is any, and used that as the `beginValue`. Though you really shouldn't have had that expectation. The correct way would be `this.setState({a: 10}, () => this.tweenState('a', {endValue: 20}))`. Works in 0.12 and works in 0.13.
 
 Same category, but more relevant example:
 ```js
